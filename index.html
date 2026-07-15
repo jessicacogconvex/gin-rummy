@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gin Rummy</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>Gin Rummy</h1>
+      <div class="scoreboard">
+        <div class="score-box">
+          <span class="score-label">You</span>
+          <span id="player-score" class="score-value">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">Computer</span>
+          <span id="computer-score" class="score-value">0</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="new-hand-btn">New Hand</button>
+        <button id="new-game-btn">New Game</button>
+        <button id="rules-btn">Rules</button>
+      </div>
+    </header>
+
+    <main class="table">
+      <section class="opponent-area">
+        <div class="hand-label">Computer <span id="computer-count">(10)</span></div>
+        <div id="computer-hand" class="hand hand-face-down"></div>
+      </section>
+
+      <section class="middle-area">
+        <div class="pile-wrap">
+          <div class="pile-label">Stock</div>
+          <div id="stock-pile" class="pile stock-pile"></div>
+          <div id="stock-count" class="pile-count">--</div>
+        </div>
+        <div id="message" class="message">Welcome! Click "New Hand" to deal.</div>
+        <div class="pile-wrap">
+          <div class="pile-label">Discard</div>
+          <div id="discard-pile" class="pile discard-pile"></div>
+        </div>
+      </section>
+
+      <section class="player-area">
+        <div class="hand-label-row">
+          <div class="hand-label">You <span id="deadwood-label"></span></div>
+          <button id="sort-btn">Sort: Low → High</button>
+        </div>
+        <div id="player-hand" class="hand hand-face-up"></div>
+        <div class="controls">
+          <button id="discard-btn" disabled>Discard Selected</button>
+          <button id="knock-btn" disabled>Knock</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="result-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="result-title"></h2>
+        <div id="result-body"></div>
+        <button id="result-close-btn">Continue</button>
+      </div>
+    </div>
+
+    <div id="rules-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>How to Play Gin Rummy</h2>
+        <div class="rules-text">
+          <p><strong>Goal:</strong> Form your 10 cards into <em>melds</em> (sets of 3-4 same rank, or runs of 3+ consecutive cards in the same suit) to minimize leftover "deadwood" points.</p>
+          <p><strong>Card values:</strong> Ace = 1, number cards = face value, J/Q/K = 10.</p>
+          <p><strong>Your turn:</strong> Draw a card from the Stock pile or take the top card of the Discard pile. Then either discard a card, or Knock/Gin if your deadwood is 10 or less.</p>
+          <p><strong>Gin:</strong> All 10 cards melded (0 deadwood). You score your opponent's full deadwood + a 25 point bonus. Opponent cannot lay off.</p>
+          <p><strong>Knock:</strong> Deadwood of 10 or less. Opponent can "lay off" their matching deadwood cards onto your melds. You score the difference between your deadwood and the opponent's remaining deadwood.</p>
+          <p><strong>Undercut:</strong> If the opponent's deadwood ends up equal to or lower than yours after laying off, they score the difference plus a 25 point bonus instead.</p>
+          <p>Cards you can currently meld are highlighted with a colored border as a hint.</p>
+        </div>
+        <button id="rules-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
