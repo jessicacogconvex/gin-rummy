@@ -43,6 +43,13 @@ html, body {
   color: var(--gold);
 }
 
+.games-played {
+  padding: 4px 20px;
+  font-size: 13px;
+  color: #c9c9c9;
+  text-align: left;
+}
+
 .scoreboard {
   display: flex;
   gap: 16px;

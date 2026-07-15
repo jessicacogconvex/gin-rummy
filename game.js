@@ -262,6 +262,7 @@ const els = {
   computerScore: document.getElementById("computer-score"),
   newHandBtn: document.getElementById("new-hand-btn"),
   newGameBtn: document.getElementById("new-game-btn"),
+  gamesPlayedCount: document.getElementById("games-played-count"),
   rulesBtn: document.getElementById("rules-btn"),
   rulesModal: document.getElementById("rules-modal"),
   rulesCloseBtn: document.getElementById("rules-close-btn"),
@@ -714,6 +715,7 @@ els.newGameBtn.addEventListener("click", () => {
   state.computerScore = 0;
   els.resultModal.classList.add("hidden");
   startNewHand();
+  incrementGamesPlayed();
 });
 
 els.rulesBtn.addEventListener("click", () => {
@@ -723,7 +725,22 @@ els.rulesCloseBtn.addEventListener("click", () => {
   els.rulesModal.classList.add("hidden");
 });
 
+/* ---------- Games played counter ---------- */
+
+const GAMES_PLAYED_KEY = "ginRummyGamesPlayed";
+
+function renderGamesPlayed(count) {
+  els.gamesPlayedCount.textContent = count;
+}
+
+function incrementGamesPlayed() {
+  const count = Number(localStorage.getItem(GAMES_PLAYED_KEY) || "0") + 1;
+  localStorage.setItem(GAMES_PLAYED_KEY, count);
+  renderGamesPlayed(count);
+}
+
 /* ---------- Init ---------- */
 
 renderScores();
+incrementGamesPlayed();
 setMessage('Click "New Hand" to deal.');
